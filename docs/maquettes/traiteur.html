@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fiche prestation traiteur</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+body{margin:0}
+a{color:#17633F}a:hover{color:#0E4229}
+.card{background:#fff;border:1px solid #DDE3DD;border-radius:12px;padding:20px}
+.lab{font-size:13px;color:#55605A}
+.row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid #EDF1ED;font-size:14px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;font:600 14px Inter,sans-serif;text-decoration:none;border:1px solid #17633F;background:#fff;color:#17633F}
+.step{flex:1 1 110px;padding:10px 12px;border-radius:8px;font-size:14px;font-weight:600;text-align:center}
+</style>
+<style>body{background:#DDE3DD}body>div{margin:0 auto}</style>
+</head>
+<body>
+<div style="min-height:100vh;background:#F4F6F3;font-family:Inter,sans-serif;color:#14201A">
+<div style="max-width:1200px;margin:0 auto;padding:28px 32px;display:flex;flex-direction:column;gap:20px">
+<a href="index.html" style="font-size:14px">← Tableau de bord / Traiteur</a>
+<div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center">
+<div>
+<h1 style="margin:0;font-family:'Space Grotesk',sans-serif;font-size:28px;font-weight:600">Cocktail — Société Exemple SARL</h1>
+<div class="lab" style="margin-top:4px">Devis DEV-2026-0042 · Prestation le mercredi 2 décembre 2026 · J-3</div>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:10px">
+<button class="btn">Devis PDF</button>
+<button class="btn">Relancer par WhatsApp</button>
+<button class="btn" style="background:#17633F;color:#fff">Marquer « Réalisé »</button>
+</div>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<div class="step" style="background:#E3EFE7;color:#0E4229">1 · Devis</div>
+<div class="step" style="background:#17633F;color:#fff">2 · Confirmé (acompte reçu)</div>
+<div class="step" style="background:#fff;border:1px solid #DDE3DD;color:#55605A">3 · Réalisé</div>
+<div class="step" style="background:#fff;border:1px solid #DDE3DD;color:#55605A">4 · Facturé</div>
+<div class="step" style="background:#fff;border:1px solid #DDE3DD;color:#55605A">5 · Soldé</div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:16px;align-items:start">
+<div class="card">
+<h2 style="margin:0 0 12px;font-size:16px;font-weight:600">Montant de la prestation</h2>
+<div class="row"><span>80 couverts × 7 500 FCFA / personne</span><span style="font-weight:600">600 000</span></div>
+<div class="row"><span>Option · Location de matériel</span><span>40 000</span></div>
+<div class="row"><span>Option · Transport</span><span>15 000</span></div>
+<div class="row"><span>Option · Personnel de service</span><span>30 000</span></div>
+<div class="row"><span>Remise (motif : client fidèle)</span><span style="color:#A3341F">− 25 000</span></div>
+<div class="row" style="border-top:2px solid #14201A;font-size:16px;font-weight:600"><span>Total</span><span style="font-family:'Space Grotesk',sans-serif;font-size:22px">660 000 FCFA</span></div>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px">
+<div style="background:#E3EFE7;border-radius:8px;padding:14px"><div class="lab" style="color:#14201A">Acompte reçu (Wave, 20 nov.)</div><div style="font-weight:600;font-size:18px;margin-top:4px">300 000</div></div>
+<div style="background:#FCEFD6;border-radius:8px;padding:14px"><div class="lab" style="color:#14201A">Solde à encaisser</div><div style="font-weight:600;font-size:18px;margin-top:4px;color:#8A4B00">360 000</div></div>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:16px">
+<div class="card">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+<h2 style="margin:0;font-size:16px;font-weight:600">Achats liés à la prestation</h2>
+<a href="depense.html" style="font-size:14px;font-weight:600">+ Achat traiteur</a>
+</div>
+
+<div class="row"><span>Viande et volaille — marché<br><span class="lab">Payée · reçu joint</span></span><span style="font-weight:600">145 000</span></div>
+
+<div class="row"><span>Boissons et glace<br><span class="lab">Validée · reçu joint</span></span><span style="font-weight:600">62 000</span></div>
+
+<div class="row"><span>Paiement extra service — 2 serveurs<br><span class="lab">Soumise · à valider</span></span><span style="font-weight:600">20 000</span></div>
+
+<div class="row" style="font-weight:600"><span>Total des achats</span><span>227 000</span></div>
+</div>
+<div class="card" style="background:#17633F;border-color:#17633F;color:#fff">
+<div style="font-size:13px;color:#DCE9E0">Marge de la prestation</div>
+<div style="font-family:'Space Grotesk',sans-serif;font-size:32px;font-weight:600;margin-top:6px">433 000 FCFA</div>
+<div style="font-size:14px;margin-top:6px;color:#DCE9E0">65,6 % · 660 000 de CA − 227 000 d'achats</div>
+</div>
+<div class="card">
+<h2 style="margin:0 0 8px;font-size:16px;font-weight:600">Client</h2>
+<div style="font-size:14px;line-height:1.6">Société Exemple SARL · Contact : [NOM DU CONTACT]<br>WhatsApp : [NUMÉRO] · consentement relances : oui<br><span class="lab">Dernière relance : 22 nov. à 10 h 14 par Awa D.</span></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>

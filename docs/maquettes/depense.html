@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saisie d'une dépense</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+body{margin:0}
+a{color:#17633F}a:hover{color:#0E4229}
+button,input{font-family:Inter,sans-serif}
+label{display:block;font-size:13px;color:#55605A;margin-bottom:4px}
+input{width:100%;box-sizing:border-box;height:46px;padding:0 12px;border:1px solid #C9D2CA;border-radius:8px;font-size:15px;color:#14201A;background:#fff}
+.chip{min-height:44px;padding:0 12px;border-radius:8px;font-size:13px;font-weight:600;border:1px solid #DDE3DD;background:#fff;color:#14201A}
+</style>
+<style>body{background:#DDE3DD}body>div{margin:0 auto}</style>
+</head>
+<body>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#F4F6F3;font-family:Inter,sans-serif;color:#14201A;display:flex;flex-direction:column">
+<div style="background:#17633F;color:#fff;padding:16px 16px 14px">
+<div style="display:flex;justify-content:space-between;align-items:center">
+<a href="index.html" style="color:#fff;font-size:14px;text-decoration:none;padding:12px 0">← Retour</a>
+<span style="font-size:12px;font-weight:600;padding:4px 10px;border-radius:6px;background:#FCEFD6;color:#8A4B00">Brouillon</span>
+</div>
+<h1 style="margin:4px 0 0;font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:600">Nouvelle dépense</h1>
+</div>
+<div style="flex:1;min-height:0;overflow:auto;padding:14px 16px;display:flex;flex-direction:column;gap:12px">
+<div>
+<div style="font-size:13px;color:#55605A;margin-bottom:6px">Catégorie</div>
+<div style="display:flex;flex-wrap:wrap;gap:6px">
+<button class="chip" style="background:#17633F;border-color:#17633F;color:#fff">Achat jour</button>
+<button class="chip">Achat traiteur</button>
+<button class="chip">Achat extra</button>
+<button class="chip">Extra service</button>
+<button class="chip">Loyer</button>
+<button class="chip">Prêt</button>
+<button class="chip">Salaire</button>
+</div>
+</div>
+<div><label for="f">Fournisseur</label><input id="f" value="Marché de Médine — légumes"></div>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+<div><label for="m">Montant (FCFA)</label><input id="m" inputmode="numeric" value="38 500" style="font-weight:600"></div>
+<div><label for="d">Date</label><input id="d" value="29/11/2026"></div>
+</div>
+<div><label for="a">Articles</label><input id="a" value="Oignons 10 kg, tomates 8 kg, piment"></div>
+<div>
+<div style="font-size:13px;color:#55605A;margin-bottom:6px">Mode de paiement</div>
+<div style="display:flex;flex-wrap:wrap;gap:6px">
+<button class="chip" style="background:#17633F;border-color:#17633F;color:#fff">Espèces</button>
+<button class="chip">Orange Money</button>
+<button class="chip">Wave</button>
+<button class="chip">Virement</button>
+</div>
+<div style="font-size:13px;color:#8A4B00;margin-top:6px">Espèces : sort de la caisse du jour et compte dans l'écart de caisse.</div>
+</div>
+<button style="min-height:92px;border:2px dashed #7A8F82;border-radius:10px;background:#fff;color:#14201A;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:15px;font-weight:600">
+<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#17633F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"></path><circle cx="12" cy="13" r="3.5"></circle></svg>
+Photographier le reçu
+<span style="font-size:13px;font-weight:400;color:#55605A">Justificatif obligatoire</span>
+</button>
+</div>
+<div style="padding:12px 16px 16px;background:#fff;border-top:1px solid #DDE3DD;display:flex;gap:10px">
+<button style="flex:1;min-height:52px;border:1px solid #17633F;border-radius:10px;background:#fff;color:#17633F;font-size:15px;font-weight:600">Enregistrer en brouillon</button>
+<button style="flex:1;min-height:52px;border:0;border-radius:10px;background:#17633F;color:#fff;font-size:15px;font-weight:600">Soumettre</button>
+</div>
+</div>
+</body>
+</html>

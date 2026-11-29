@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.env
+api/uploads/
+*.log
+.DS_Store
+# Build de l'application web (généré dans api/public par « npm run build »)
+api/public/index.html
+api/public/assets/
+api/public/manifest.webmanifest
+api/public/icon.svg
+api/public/sw.js
+api/database/database.sqlite
+release/

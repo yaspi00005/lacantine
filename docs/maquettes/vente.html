@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saisie d'une vente</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+body{margin:0}
+a{color:#17633F}a:hover{color:#0E4229}
+button{font-family:Inter,sans-serif;cursor:pointer}
+</style>
+<style>body{background:#DDE3DD}body>div{margin:0 auto}</style>
+</head>
+<body>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#F4F6F3;font-family:Inter,sans-serif;color:#14201A;display:flex;flex-direction:column">
+<div style="background:#17633F;color:#fff;padding:16px 16px 12px">
+<div style="display:flex;justify-content:space-between;align-items:center">
+<a href="index.html" style="color:#fff;font-size:14px;text-decoration:none;padding:12px 0">← Retour</a>
+<span style="font-size:13px;color:#DCE9E0">Caisse ouverte · Fatou K.</span>
+</div>
+<h1 style="margin:4px 0 12px;font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:600">Nouvelle vente</h1>
+<div style="display:flex;gap:6px">
+
+<button style="flex:1;min-height:44px;border:0;border-radius:8px;font-size:14px;font-weight:600;background:#fff;color:#0E4229">Déjeuner</button>
+
+<button style="flex:1;min-height:44px;border:0;border-radius:8px;font-size:14px;font-weight:600;background:#0E4229;color:#fff">Petit-déj.</button>
+
+<button style="flex:1;min-height:44px;border:0;border-radius:8px;font-size:14px;font-weight:600;background:#0E4229;color:#fff">Dégué</button>
+
+</div>
+</div>
+<div style="padding:14px 16px 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
+
+<button style="min-height:72px;padding:8px;border:1px solid #DDE3DD;border-radius:10px;background:#fff;color:#14201A;text-align:left;display:flex;flex-direction:column;justify-content:space-between">
+<span style="font-size:13px;font-weight:600;line-height:1.2">Riz au gras</span>
+<span style="font-size:13px;color:#55605A">1 500 F</span>
+</button>
+
+<button style="min-height:72px;padding:8px;border:1px solid #DDE3DD;border-radius:10px;background:#fff;color:#14201A;text-align:left;display:flex;flex-direction:column;justify-content:space-between">
+<span style="font-size:13px;font-weight:600;line-height:1.2">Poulet yassa</span>
+<span style="font-size:13px;color:#55605A">2 000 F</span>
+</button>
+
+<button style="min-height:72px;padding:8px;border:1px solid #DDE3DD;border-radius:10px;background:#fff;color:#14201A;text-align:left;display:flex;flex-direction:column;justify-content:space-between">
+<span style="font-size:13px;font-weight:600;line-height:1.2">Poisson braisé</span>
+<span style="font-size:13px;color:#55605A">2 500 F</span>
+</button>
+
+<button style="min-height:72px;padding:8px;border:1px solid #DDE3DD;border-radius:10px;background:#fff;color:#14201A;text-align:left;display:flex;flex-direction:column;justify-content:space-between">
+<span style="font-size:13px;font-weight:600;line-height:1.2">Jus de bissap</span>
+<span style="font-size:13px;color:#55605A">500 F</span>
+</button>
+
+<button style="min-height:72px;padding:8px;border:1px solid #DDE3DD;border-radius:10px;background:#fff;color:#14201A;text-align:left;display:flex;flex-direction:column;justify-content:space-between">
+<span style="font-size:13px;font-weight:600;line-height:1.2">Eau minérale</span>
+<span style="font-size:13px;color:#55605A">300 F</span>
+</button>
+
+<button style="min-height:72px;padding:8px;border:1px solid #DDE3DD;border-radius:10px;background:#fff;color:#14201A;text-align:left;display:flex;flex-direction:column;justify-content:space-between">
+<span style="font-size:13px;font-weight:600;line-height:1.2">Salade de fruits</span>
+<span style="font-size:13px;color:#55605A">700 F</span>
+</button>
+
+</div>
+<div style="flex:1;min-height:0;overflow:auto;padding:12px 16px 0">
+<div style="font-size:13px;color:#55605A;margin-bottom:4px">Ticket · montant = quantité × prix</div>
+
+
+<div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid #DDE3DD">
+<span style="flex:1;font-size:14px;font-weight:500">Riz au gras</span>
+<button aria-label="Retirer un" style="width:44px;height:44px;border:1px solid #DDE3DD;border-radius:8px;background:#fff;font-size:20px;color:#14201A">−</button>
+<span style="width:20px;text-align:center;font-weight:600">2</span>
+<button aria-label="Ajouter un" style="width:44px;height:44px;border:1px solid #DDE3DD;border-radius:8px;background:#fff;font-size:20px;color:#14201A">+</button>
+<span style="width:62px;text-align:right;font-size:14px;font-weight:600">3 000</span>
+</div>
+
+<div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid #DDE3DD">
+<span style="flex:1;font-size:14px;font-weight:500">Jus de bissap</span>
+<button aria-label="Retirer un" style="width:44px;height:44px;border:1px solid #DDE3DD;border-radius:8px;background:#fff;font-size:20px;color:#14201A">−</button>
+<span style="width:20px;text-align:center;font-weight:600">2</span>
+<button aria-label="Ajouter un" style="width:44px;height:44px;border:1px solid #DDE3DD;border-radius:8px;background:#fff;font-size:20px;color:#14201A">+</button>
+<span style="width:62px;text-align:right;font-size:14px;font-weight:600">1 000</span>
+</div>
+
+</div>
+<div style="padding:10px 16px 16px;background:#fff;border-top:1px solid #DDE3DD">
+<div style="font-size:13px;color:#55605A;margin-bottom:6px">Mode de paiement</div>
+<div style="display:flex;flex-wrap:wrap;gap:6px">
+
+<button style="min-height:44px;padding:0 12px;border-radius:8px;font-size:13px;font-weight:600;border:1px solid #17633F;background:#17633F;color:#fff">Espèces</button>
+
+<button style="min-height:44px;padding:0 12px;border-radius:8px;font-size:13px;font-weight:600;border:1px solid #DDE3DD;background:#fff;color:#14201A">Orange Money</button>
+
+<button style="min-height:44px;padding:0 12px;border-radius:8px;font-size:13px;font-weight:600;border:1px solid #DDE3DD;background:#fff;color:#14201A">Wave</button>
+
+<button style="min-height:44px;padding:0 12px;border-radius:8px;font-size:13px;font-weight:600;border:1px solid #DDE3DD;background:#fff;color:#14201A">Carte</button>
+
+<button style="min-height:44px;padding:0 12px;border-radius:8px;font-size:13px;font-weight:600;border:1px solid #DDE3DD;background:#fff;color:#14201A">Crédit client</button>
+
+</div>
+<div style="display:flex;justify-content:space-between;align-items:baseline;margin:12px 0 10px">
+<span style="font-size:15px;font-weight:500">Total</span>
+<span style="font-family:'Space Grotesk',sans-serif;font-size:28px;font-weight:600">4 000 FCFA</span>
+</div>
+<button style="width:100%;min-height:52px;border:0;border-radius:10px;background:#17633F;color:#fff;font-size:16px;font-weight:600">Enregistrer la vente</button>
+</div>
+</div>
+</body>
+</html>
