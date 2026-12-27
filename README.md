@@ -53,7 +53,7 @@ Les tests couvrent les calculs métier (total vente, total et marge traiteur, pr
 
 ## Déploiement
 
-Voir [docs/DEPLOIEMENT-CPANEL.md](docs/DEPLOIEMENT-CPANEL.md). Mesures de sécurité : [docs/SECURITE.md](docs/SECURITE.md).
+Par Git sur LWS (recommandé) : [docs/DEPLOIEMENT-GIT-LWS.md](docs/DEPLOIEMENT-GIT-LWS.md). Par fichier zip : [docs/DEPLOIEMENT-CPANEL.md](docs/DEPLOIEMENT-CPANEL.md). Mesures de sécurité : [docs/SECURITE.md](docs/SECURITE.md).
 
 ## Charte
 
