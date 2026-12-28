@@ -2,7 +2,7 @@ import { createContext, useContext, useEffect, useState, type ReactNode } from "
 import { api } from "./api";
 
 export type Role = "SUPER_ADMIN" | "GERANT" | "COMPTABLE" | "CAISSIER" | "ACHATS" | "AUDITEUR";
-export type Me = { user: { id: number; name: string; email: string; role: Role; totp_enabled: boolean }; mfa_setup_required: boolean };
+export type Me = { user: { id: number; name: string; email: string; role: Role; totp_enabled: boolean }; mfa_setup_required: boolean; badges?: { unpaid: number; expenses: number; events: number } | null };
 
 const Ctx = createContext<{ me: Me | null; loading: boolean; setMe: (m: Me | null) => void; can: (...r: Role[]) => boolean }>(null!);
 
