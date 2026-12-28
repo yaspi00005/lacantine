@@ -78,7 +78,8 @@ class AuthController extends Controller
             'user' => $u->only(['id', 'name', 'email', 'role', 'totp_enabled']),
             'mfa_setup_required' => in_array($u->role, ['SUPER_ADMIN', 'GERANT', 'COMPTABLE'], true) && ! $u->totp_enabled,
             // Compteurs du menu (pastilles), seulement pour les rôles qui voient ces écrans.
-            'badges' => $u->hasRole('GERANT', 'COMPTABLE', 'AUDITEUR') ? [
+            'app' => \App\Support\AppMode::public(),
+            'badges' => \App\Support\AppMode::current() === 'RESTAURANT' && $u->hasRole('GERANT', 'COMPTABLE', 'AUDITEUR') ? [
                 'unpaid' => app(UnpaidController::class)->rows()->where('remind_today', true)->count(),
                 'expenses' => \App\Models\Expense::where('status', 'SOUMISE')->count(),
                 'events' => \App\Models\Event::whereBetween('event_date', [today(), today()->addDays(7)])->where('status', 'CONFIRME')->count(),

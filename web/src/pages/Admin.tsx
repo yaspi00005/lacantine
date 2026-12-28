@@ -3,7 +3,7 @@ import { api, ApiError } from "../api";
 import { useAuth } from "../auth";
 
 export default function Admin() {
-  const { can } = useAuth();
+  const { can, app } = useAuth();
   const [users, setUsers] = useState<any[]>([]);
   const [logs, setLogs] = useState<any>({ data: [] });
   const [error, setError] = useState("");
@@ -46,7 +46,7 @@ export default function Admin() {
             <div className="grid">
               <label>Nom<input name="name" required /></label>
               <label>E-mail<input name="email" type="email" required /></label>
-              <label>Rôle<select name="role"><option value="CAISSIER">Caissier / vendeur</option><option value="GERANT">Gérant</option><option value="COMPTABLE">Comptable</option><option value="ACHATS">Responsable achats</option><option value="AUDITEUR">Auditeur (lecture seule)</option></select></label>
+              <label>Rôle<select name="role">{app?.mode === "TICKETS" ? <><option value="GERANT">Gestionnaire des tickets</option><option value="AUDITEUR">Auditeur (lecture seule)</option></> : <><option value="CAISSIER">Caissier / vendeur</option><option value="GERANT">Gérant</option><option value="COMPTABLE">Comptable</option><option value="ACHATS">Responsable achats</option><option value="AUDITEUR">Auditeur (lecture seule)</option></>}</select></label>
               <label>Mot de passe provisoire (12+ car., maj., chiffres)<input name="password" type="password" minLength={12} required autoComplete="new-password" /></label>
             </div>
             {error && <p className="error" role="alert">{error}</p>}

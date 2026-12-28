@@ -23,7 +23,8 @@ class AdminController extends Controller
         $data = $request->validate([
             'name' => 'required|string|max:100',
             'email' => 'required|email|unique:users,email',
-            'role' => ['required', Rule::in(['GERANT', 'COMPTABLE', 'CAISSIER', 'ACHATS', 'AUDITEUR'])],
+            // Rôles proposés selon le mode de l'installation.
+            'role' => ['required', Rule::in(\App\Support\AppMode::current() === 'TICKETS' ? ['GERANT', 'AUDITEUR'] : ['GERANT', 'COMPTABLE', 'CAISSIER', 'ACHATS', 'AUDITEUR'])],
             'password' => ['required', Password::min(12)->mixedCase()->numbers()->uncompromised()],
         ]);
         $user = User::create($data);
@@ -35,7 +36,7 @@ class AdminController extends Controller
     {
         abort_if($user->role === 'SUPER_ADMIN' && $user->id !== $request->user()->id, 403);
         $data = $request->validate([
-            'role' => ['sometimes', Rule::in(['GERANT', 'COMPTABLE', 'CAISSIER', 'ACHATS', 'AUDITEUR'])],
+            'role' => ['sometimes', Rule::in(\App\Support\AppMode::current() === 'TICKETS' ? ['GERANT', 'AUDITEUR'] : ['GERANT', 'COMPTABLE', 'CAISSIER', 'ACHATS', 'AUDITEUR'])],
             'active' => 'sometimes|boolean',
             'unlock' => 'sometimes|boolean',
         ]);

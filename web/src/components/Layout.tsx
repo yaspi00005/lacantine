@@ -12,24 +12,31 @@ const LINKS: [string, string, string, Role[], string, Badge?][] = [
   ["DÉPENSES", "/depenses", "Achats & dépenses", ["ACHATS", "GERANT", "COMPTABLE", "AUDITEUR"], "M3 7h18v12H3zM3 7l3-3h12v3M16 13h2", "expenses"],
   ["CATALOGUE", "/menus", "Menus publics", ["GERANT"], "M5 4h14v16H5zM9 8h6M9 12h6M9 16h3"],
   ["ADMINISTRATION", "/admin", "Utilisateurs · Audit", ["AUDITEUR"], "M12 12a4 4 0 100-8 4 4 0 000 8zM4 20a8 8 0 0116 0"],
+  ["ADMINISTRATION", "/parametres", "Paramètres", ["SUPER_ADMIN" as Role], "M12 15a3 3 0 100-6 3 3 0 000 6zM19 12a7 7 0 00-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 00-2-1.2L14 3h-4l-.5 2.6a7 7 0 00-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 005 12c0 .4 0 .8.1 1.2l-2 1.6 2 3.4 2.4-1a7 7 0 002 1.2L10 21h4l.5-2.6a7 7 0 002-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2z"],
+];
+// Mode Tickets : seules ces entrées existent (le reste est fermé côté serveur).
+const TICKETS_LINKS: typeof LINKS = [
+  ["PILOTAGE", "/", "Tableau de bord", ["GERANT", "AUDITEUR"], LINKS[0][4]],
+  ...LINKS.filter(([sec]) => sec === "ADMINISTRATION"),
 ];
 
 const ROLE_LABEL: Record<Role, string> = { SUPER_ADMIN: "Propriétaire", GERANT: "Gérant", COMPTABLE: "Comptable", CAISSIER: "Caissier", ACHATS: "Achats", AUDITEUR: "Auditeur" };
 export const initials = (name: string) => name.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join("").toUpperCase();
 
 export default function Layout() {
-  const { me, can, setMe } = useAuth();
+  const { me, app, can, setMe } = useAuth();
+  const tickets = app?.mode === "TICKETS";
   const logout = async () => {
     await api("/logout", { method: "POST" }).catch(() => {});
     setMe(null);
   };
-  const links = LINKS.filter(([, , , roles]) => can(...roles));
+  const links = (tickets ? TICKETS_LINKS : LINKS).filter(([, , , roles]) => can(...roles));
   return (
     <div className="shell">
       <nav className="side" aria-label="Navigation principale">
         <div className="brand">
-          <div className="logo" aria-hidden="true">MR</div>
-          <div><b>Mon Restaurant</b><small>Restaurant &amp; cantine</small></div>
+          <div className="logo" aria-hidden="true">{initials(app?.name ?? "MR")}</div>
+          <div><b>{app?.name}</b><small>{tickets ? "Tickets restaurant" : "Restaurant & cantine"}</small></div>
         </div>
         {links.map(([sec, to, label, , d, badge], i) => {
           const n = badge ? me?.badges?.[badge] : 0;

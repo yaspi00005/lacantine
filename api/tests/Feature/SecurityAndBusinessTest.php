@@ -15,6 +15,12 @@ class SecurityAndBusinessTest extends TestCase
 {
     use RefreshDatabase;
 
+    protected function setUp(): void
+    {
+        parent::setUp();
+        \App\Models\Setting::put('app_mode', 'RESTAURANT');
+    }
+
     private function user(string $role, array $extra = []): User
     {
         return User::create(['name' => $role, 'email' => strtolower($role).'@test.local', 'password' => 'MotDePasse-Solide-2026', 'role' => $role] + $extra);

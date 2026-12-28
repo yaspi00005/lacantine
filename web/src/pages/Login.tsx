@@ -1,7 +1,13 @@
 import { useRef, useState, type FormEvent } from "react";
 import { api, ApiError } from "../api";
 import { useAuth, type Me } from "../auth";
+import { initials } from "../components/Layout";
 
+const TICKET_POINTS = [
+  "Des tickets envoyés à tout le personnel en un clic chaque mois",
+  "Utilisables chez tous vos restaurants partenaires, validés par PIN",
+  "Un relevé par restaurant en fin de mois, chaque repas tracé",
+];
 const POINTS = [
   "Une vente ou une dépense saisie en moins de 30 secondes",
   "Rentabilité par activité : déjeuner, petit-déjeuner, dégué, traiteur",
@@ -10,7 +16,8 @@ const POINTS = [
 const Check = ({ size = 16 }: { size?: number }) => <svg aria-hidden="true" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12l5 5 9-10" /></svg>;
 
 export default function Login() {
-  const { setMe } = useAuth();
+  const { setMe, app } = useAuth();
+  const tickets = app?.mode === "TICKETS";
   const [step, setStep] = useState<"password" | "mfa">("password");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -59,11 +66,11 @@ export default function Login() {
   return (
     <div className="login">
       <aside className="login-hero">
-        <div className="brand-row"><div className="logo" aria-hidden="true">MR</div><b>Mon Restaurant</b></div>
+        <div className="brand-row"><div className="logo" aria-hidden="true">{initials(app?.name ?? "MR")}</div><b>{app?.name}</b></div>
         <div style={{ margin: "auto 0" }}>
-          <h1>Votre marge réelle,<br /><span>chaque jour.</span></h1>
-          <p>Ventes, dépenses, traiteur et charges fixes réunis dans un seul outil, sur ordinateur, tablette et téléphone.</p>
-          <ul>{POINTS.map((t) => <li key={t}><span className="tick"><Check /></span>{t}</li>)}</ul>
+          {tickets ? <h1>Les repas de votre personnel,<br /><span>sans papier.</span></h1> : <h1>Votre marge réelle,<br /><span>chaque jour.</span></h1>}
+          <p>{tickets ? "Tickets restaurant, restaurants partenaires et relevés mensuels dans un seul outil, sur ordinateur et téléphone." : "Ventes, dépenses, traiteur et charges fixes réunis dans un seul outil, sur ordinateur, tablette et téléphone."}</p>
+          <ul>{(tickets ? TICKET_POINTS : POINTS).map((t) => <li key={t}><span className="tick"><Check /></span>{t}</li>)}</ul>
         </div>
         <small>{window.location.host} · Connexion chiffrée HTTPS</small>
       </aside>

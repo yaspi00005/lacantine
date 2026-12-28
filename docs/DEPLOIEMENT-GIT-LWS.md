@@ -53,10 +53,12 @@ cd ~/resto && cp .env.example .env && chmod 600 .env
 Modifiez `.env` (Gestionnaire de fichiers → Modifier) : `APP_URL`, `SESSION_DOMAIN`, `SANCTUM_STATEFUL_DOMAINS` (déjà réglés sur `lacantine.gescoflex.com` dans .env.example), `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`, `ADMIN_EMAIL`. Puis :
 
 ```bash
-php artisan key:generate --force && php artisan migrate --force --seed
+php artisan key:generate --force && php artisan migrate --force && php artisan app:setup-token
 ```
 
-Notez le mot de passe du propriétaire affiché.
+Notez le **jeton d'installation** affiché. Ouvrez ensuite le site : l'assistant de première utilisation demande ce jeton, puis le choix de l'usage (**Gérer un restaurant** ou **Gérer des tickets restaurant**, définitif), la structure et le compte propriétaire.
+
+Une installation déjà en service passe automatiquement en mode Restaurant lors de la mise à jour : aucun assistant ne s'affiche.
 
 ```bash
 bash deploy.sh
