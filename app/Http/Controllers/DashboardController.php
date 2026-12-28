@@ -26,11 +26,28 @@ class DashboardController extends Controller
         $traiteur = Event::whereBetween('event_date', [$from->toDateString(), $to->toDateString()])->whereIn('status', ['REALISE', 'FACTURE', 'SOLDE'])->get()->sum(fn ($e) => $e->total());
         $revenue = $byRubrique->sum() + $traiteur;
 
-        $variable = (int) Expense::whereBetween('spent_on', [$from->toDateString(), $to->toDateString()])
+        $variable = (int) Expense::whereDate('spent_on', '>=', $from->toDateString())->whereDate('spent_on', '<=', $to->toDateString())
             ->whereNotIn('category', ['LOYER', 'PRET', 'SALAIRE'])->whereIn('status', ['VALIDEE', 'PAYEE'])->sum('amount');
         // Loyer, prêt et salaires du mois, au prorata des jours de la période.
         $monthlyFixed = (int) Expense::where('spent_on', 'like', today()->format('Y-m').'%')->whereIn('category', ['LOYER', 'PRET', 'SALAIRE'])->whereNotIn('status', ['REJETEE', 'ANNULEE'])->sum('amount');
         $fixed = Money::dailyShare($monthlyFixed, today()->year, today()->month) * $days;
+
+        // 7 derniers jours (CA et dépenses par jour) pour le graphique et les courbes de tendance.
+        $series = collect(range(6, 0))->map(function ($i) {
+            $d = today()->subDays($i);
+            $ds = $d->toDateString();
+            $rev = (int) Sale::whereBetween('sold_at', [$d, $d->copy()->endOfDay()])->sum('total')
+                + Event::whereDate('event_date', $ds)->whereIn('status', ['REALISE', 'FACTURE', 'SOLDE'])->get()->sum(fn ($e) => $e->total());
+            $exp = (int) Expense::whereDate('spent_on', $ds)->whereNotIn('category', ['LOYER', 'PRET', 'SALAIRE'])->whereIn('status', ['VALIDEE', 'PAYEE'])->sum('amount')
+                + Money::dailyShare((int) Expense::where('spent_on', 'like', $d->format('Y-m').'%')->whereIn('category', ['LOYER', 'PRET', 'SALAIRE'])->whereNotIn('status', ['REJETEE', 'ANNULEE'])->sum('amount'), $d->year, $d->month);
+            return ['date' => $ds, 'revenue' => $rev, 'expenses' => $exp];
+        });
+
+        // CA de la période précédente de même durée, pour l'évolution affichée.
+        $pFrom = $from->copy()->subDays($days);
+        $pTo = $from->copy()->subSecond();
+        $prevRevenue = (int) Sale::whereBetween('sold_at', [$pFrom, $pTo])->sum('total')
+            + Event::whereBetween('event_date', [$pFrom->toDateString(), $pTo->toDateString()])->whereIn('status', ['REALISE', 'FACTURE', 'SOLDE'])->get()->sum(fn ($e) => $e->total());
 
         $rows = $unpaid->rows();
         $lastGap = DayClosure::where('gap', '!=', 0)->whereNull('justification')->latest('day')->first();
@@ -41,6 +58,8 @@ class DashboardController extends Controller
             'by_rubrique' => $byRubrique->put('TRAITEUR', $traiteur),
             'expenses' => $variable + $fixed,
             'fixed_share' => $fixed,
+            'prev_revenue' => $prevRevenue,
+            'series' => $series,
             'margin' => Money::margin($revenue, $variable + $fixed),
             'unpaid_total' => $rows->sum('due'),
             'unpaid_to_remind' => $rows->where('remind_today', true)->values(),
