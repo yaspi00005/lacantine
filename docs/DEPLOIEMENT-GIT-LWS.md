@@ -42,7 +42,7 @@ Le dépôt apparaît ensuite dans cPanel → **Git Version Control** (sinon : **
 1. **Sous-domaines** : créer `lacantine.gescoflex.com` (domaine `gescoflex.com`) avec comme racine `resto/public`. Si le sous-domaine existe déjà, modifiez sa racine.
 2. **SSL/TLS** (ou Let's Encrypt chez LWS) : activer le certificat pour ce sous-domaine.
 3. **Bases de données MySQL** : créer la base et un utilisateur dédié avec tous les droits sur cette base.
-4. **Sélecteur PHP** : PHP 8.2 ou plus.
+4. **Sélecteur PHP** : PHP 8.3 ou plus.
 
 ### 4. Configuration
 
