@@ -9,7 +9,6 @@ use App\Models\TicketMovement;
 use App\Support\Audit;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Hash;
 
 /** Côté restaurant partenaire : scan du QR, confirmation par le PIN de l'agent, débit. */
 class MealController extends Controller
@@ -32,7 +31,7 @@ class MealController extends Controller
     {
         $this->partnerId($request);
         $agent = $this->agent((string) $request->validate(['token' => 'required|string|max:64'])['token']);
-        return ['name' => $agent->name, 'department' => $agent->department, 'balance' => $agent->balance(), 'has_pin' => $agent->has_pin, 'locked' => $agent->pin_locked_until?->isFuture() ?? false];
+        return ['name' => $agent->name, 'department' => $agent->department, 'balance' => $agent->available(), 'has_pin' => $agent->has_pin, 'locked' => $agent->pin_locked_until?->isFuture() ?? false];
     }
 
     public function store(Request $request)
@@ -42,20 +41,14 @@ class MealController extends Controller
 
         $result = DB::transaction(function () use ($data, $pid, $request) {
             $agent = Agent::whereKey($this->agent($data['token'])->id)->lockForUpdate()->first(); // évite le double débit
-            abort_if($agent->pin_locked_until?->isFuture(), 423, 'Trop d\'essais : PIN bloqué 15 minutes.');
-            abort_unless($agent->pin_hash, 422, 'Aucun PIN défini pour cet agent : contactez le gestionnaire.');
-            if (! Hash::check($data['pin'], $agent->pin_hash)) {
-                $fails = $agent->pin_failures + 1;
-                $agent->forceFill(['pin_failures' => $fails >= 5 ? 0 : $fails, 'pin_locked_until' => $fails >= 5 ? now()->addMinutes(15) : null])->save();
-                return ['error' => $fails >= 5 ? 'PIN incorrect. PIN bloqué 15 minutes.' : 'PIN incorrect ('.(5 - $fails).' essai(s) restant(s)).'];
-            }
+            if ($err = $agent->checkPin($data['pin'])) return ['error' => $err, 'status' => $agent->pin_locked_until?->isFuture() ? 423 : 422];
+            $available = $agent->available();
+            abort_if($available < $data['quantity'], 422, "Solde insuffisant ($available ticket(s) disponible(s)).");
             $balance = $agent->balance();
-            abort_if($balance < $data['quantity'], 422, "Solde insuffisant ($balance ticket(s)).");
-            $agent->forceFill(['pin_failures' => 0])->save();
             $m = TicketMovement::create(['agent_id' => $agent->id, 'type' => 'MEAL', 'quantity' => -$data['quantity'], 'ticket_value' => Tickets::value(), 'partner_id' => $pid, 'user_id' => $request->user()->id]);
             return ['meal' => $m, 'agent' => $agent->name, 'balance' => $balance - $data['quantity']];
         });
-        if (isset($result['error'])) abort(422, $result['error']);
+        if (isset($result['error'])) abort($result['status'], $result['error']);
         Audit::log('meal', $result['meal']);
         return response()->json($result, 201);
     }
@@ -81,5 +74,40 @@ class MealController extends Controller
         $c = TicketMovement::create(['agent_id' => $meal->agent_id, 'type' => 'CANCEL', 'quantity' => -$meal->quantity, 'ticket_value' => $meal->ticket_value, 'partner_id' => $pid, 'meal_id' => $meal->id, 'user_id' => $request->user()->id, 'note' => 'Annulation par le restaurant']);
         Audit::log('meal_cancel', $c);
         return response()->json($c, 201);
+    }
+
+    /** Commandes reçues par le restaurant pour une date. */
+    public function orders(Request $request)
+    {
+        $pid = $this->partnerId($request);
+        $date = preg_match('/^\d{4}-\d{2}-\d{2}$/', (string) $request->date) ? $request->date : today()->toDateString();
+        return ['date' => $date, 'orders' => \App\Models\MealOrder::where('partner_id', $pid)->whereDate('for_date', $date)->with('agent:id,first_name,last_name,matricule,department')->orderBy('status')->orderBy('id')->get()];
+    }
+
+    /** Commande servie : l'agent l'a confirmée par PIN en commandant, le débit est fait maintenant. */
+    public function serve(Request $request, \App\Models\MealOrder $order)
+    {
+        $pid = $this->partnerId($request);
+        abort_unless($order->partner_id === $pid, 404);
+        $result = DB::transaction(function () use ($order, $pid, $request) {
+            $order = \App\Models\MealOrder::whereKey($order->id)->lockForUpdate()->first();
+            abort_unless($order->status === 'PENDING', 409, 'Commande déjà traitée.');
+            abort_if($order->for_date->isFuture(), 422, 'Commande prévue pour un autre jour.');
+            $agent = Agent::whereKey($order->agent_id)->lockForUpdate()->first();
+            abort_if($agent->balance() < $order->quantity, 422, 'Solde insuffisant.');
+            $m = TicketMovement::create(['agent_id' => $agent->id, 'type' => 'MEAL', 'quantity' => -$order->quantity, 'ticket_value' => Tickets::value(), 'partner_id' => $pid, 'user_id' => $request->user()->id, 'note' => "Commande n° $order->id"]);
+            $order->update(['status' => 'SERVED', 'meal_id' => $m->id]);
+            return $m;
+        });
+        Audit::log('order_served', $result);
+        return $order->fresh();
+    }
+
+    public function refuse(Request $request, \App\Models\MealOrder $order)
+    {
+        abort_unless($order->partner_id === $this->partnerId($request) && $order->status === 'PENDING', 404);
+        $order->update(['status' => 'CANCELLED']);
+        Audit::log('order_cancelled', $order);
+        return $order;
     }
 }

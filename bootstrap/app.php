@@ -18,7 +18,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->statefulApi();               // sessions + CSRF Sanctum pour l'application web
         $middleware->trustProxies(at: '*');       // derrière le proxy de l'hébergeur (HTTPS)
         $middleware->append(SecurityHeaders::class);
-        $middleware->alias(['role' => RequireRole::class, 'mode' => RequireMode::class]);
+        $middleware->alias(['role' => RequireRole::class, 'mode' => RequireMode::class, 'agent' => \App\Http\Middleware\AgentSession::class]);
     })
     ->withExceptions(function (Exceptions $exceptions) {
         //

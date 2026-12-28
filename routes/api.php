@@ -22,6 +22,20 @@ Route::middleware('throttle:login')->group(function () {
     Route::post('/login/mfa', [AuthController::class, 'mfa']);
 });
 
+// Espace agent (mode Tickets) : connexion par matricule + PIN, session distincte.
+Route::middleware('mode:TICKETS')->prefix('agent')->group(function () {
+    Route::post('/login', [Tickets\AgentPortalController::class, 'login'])->middleware('throttle:10,1');
+    Route::middleware('agent')->group(function () {
+        Route::get('/me', [Tickets\AgentPortalController::class, 'me']);
+        Route::post('/logout', [Tickets\AgentPortalController::class, 'logout']);
+        Route::post('/orders', [Tickets\AgentPortalController::class, 'order'])->middleware('throttle:20,1');
+        Route::post('/orders/{order}/cancel', [Tickets\AgentPortalController::class, 'cancelOrder']);
+        Route::get('/colleague', [Tickets\AgentPortalController::class, 'colleague'])->middleware('throttle:30,1');
+        Route::post('/transfer', [Tickets\AgentPortalController::class, 'transfer'])->middleware('throttle:10,1');
+        Route::post('/pin', [Tickets\AgentPortalController::class, 'changePin'])->middleware('throttle:10,1');
+    });
+});
+
 // --- Connecté (session Sanctum + jeton CSRF) ---
 Route::middleware(['auth:sanctum', 'role'])->group(function () {
     Route::get('/me', [AuthController::class, 'me']);
@@ -105,6 +119,9 @@ Route::middleware(['auth:sanctum', 'role'])->group(function () {
             Route::post('/meals', [Tickets\MealController::class, 'store'])->middleware('throttle:30,1');
             Route::get('/meals', [Tickets\MealController::class, 'index']);
             Route::post('/meals/{meal}/cancel', [Tickets\MealController::class, 'cancel']);
+            Route::get('/orders', [Tickets\MealController::class, 'orders']);
+            Route::post('/orders/{order}/serve', [Tickets\MealController::class, 'serve']);
+            Route::post('/orders/{order}/refuse', [Tickets\MealController::class, 'refuse']);
         });
     });
 
