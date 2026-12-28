@@ -506,6 +506,7 @@ class ComposerStaticInite1c5aa25f40cf78f5dd8e3ae32b2710f
 
     public static $classMap = array (
         'AllowDynamicProperties' => __DIR__ . '/..' . '/symfony/polyfill-php82/Resources/stubs/AllowDynamicProperties.php',
+        'App\\Console\\Commands\\SetupToken' => __DIR__ . '/../..' . '/app/Console/Commands/SetupToken.php',
         'App\\Http\\Controllers\\AdminController' => __DIR__ . '/../..' . '/app/Http/Controllers/AdminController.php',
         'App\\Http\\Controllers\\AuthController' => __DIR__ . '/../..' . '/app/Http/Controllers/AuthController.php',
         'App\\Http\\Controllers\\Controller' => __DIR__ . '/../..' . '/app/Http/Controllers/Controller.php',
@@ -514,7 +515,9 @@ class ComposerStaticInite1c5aa25f40cf78f5dd8e3ae32b2710f
         'App\\Http\\Controllers\\ExpenseController' => __DIR__ . '/../..' . '/app/Http/Controllers/ExpenseController.php',
         'App\\Http\\Controllers\\MenuController' => __DIR__ . '/../..' . '/app/Http/Controllers/MenuController.php',
         'App\\Http\\Controllers\\SaleController' => __DIR__ . '/../..' . '/app/Http/Controllers/SaleController.php',
+        'App\\Http\\Controllers\\SetupController' => __DIR__ . '/../..' . '/app/Http/Controllers/SetupController.php',
         'App\\Http\\Controllers\\UnpaidController' => __DIR__ . '/../..' . '/app/Http/Controllers/UnpaidController.php',
+        'App\\Http\\Middleware\\RequireMode' => __DIR__ . '/../..' . '/app/Http/Middleware/RequireMode.php',
         'App\\Http\\Middleware\\RequireRole' => __DIR__ . '/../..' . '/app/Http/Middleware/RequireRole.php',
         'App\\Http\\Middleware\\SecurityHeaders' => __DIR__ . '/../..' . '/app/Http/Middleware/SecurityHeaders.php',
         'App\\Models\\AuditLog' => __DIR__ . '/../..' . '/app/Models/AuditLog.php',
@@ -528,8 +531,10 @@ class ComposerStaticInite1c5aa25f40cf78f5dd8e3ae32b2710f
         'App\\Models\\Reminder' => __DIR__ . '/../..' . '/app/Models/Reminder.php',
         'App\\Models\\Sale' => __DIR__ . '/../..' . '/app/Models/Sale.php',
         'App\\Models\\SaleItem' => __DIR__ . '/../..' . '/app/Models/SaleItem.php',
+        'App\\Models\\Setting' => __DIR__ . '/../..' . '/app/Models/Setting.php',
         'App\\Models\\User' => __DIR__ . '/../..' . '/app/Models/User.php',
         'App\\Providers\\AppServiceProvider' => __DIR__ . '/../..' . '/app/Providers/AppServiceProvider.php',
+        'App\\Support\\AppMode' => __DIR__ . '/../..' . '/app/Support/AppMode.php',
         'App\\Support\\Audit' => __DIR__ . '/../..' . '/app/Support/Audit.php',
         'App\\Support\\Money' => __DIR__ . '/../..' . '/app/Support/Money.php',
         'Attribute' => __DIR__ . '/..' . '/symfony/polyfill-php80/Resources/stubs/Attribute.php',

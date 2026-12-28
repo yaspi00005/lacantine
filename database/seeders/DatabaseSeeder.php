@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use App\Models\Client;
 use App\Models\MenuEntry;
 use App\Models\Product;
+use App\Models\Setting;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Str;
@@ -13,6 +14,10 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
+        // Données de démonstration (développement) : installation en mode Restaurant.
+        // En production, une installation neuve se configure avec l'assistant (php artisan app:setup-token).
+        Setting::put('app_mode', 'RESTAURANT');
+        Setting::put('org_name', Setting::get('org_name', 'Mon Restaurant'));
         // Compte propriétaire : le mot de passe est affiché une seule fois, à changer et 2FA à activer.
         $password = env('ADMIN_PASSWORD') ?: Str::password(16);
         User::firstOrCreate(['email' => env('ADMIN_EMAIL', 'admin@exemple.com')], [

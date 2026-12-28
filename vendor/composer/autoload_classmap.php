@@ -7,6 +7,7 @@ $baseDir = dirname($vendorDir);
 
 return array(
     'AllowDynamicProperties' => $vendorDir . '/symfony/polyfill-php82/Resources/stubs/AllowDynamicProperties.php',
+    'App\\Console\\Commands\\SetupToken' => $baseDir . '/app/Console/Commands/SetupToken.php',
     'App\\Http\\Controllers\\AdminController' => $baseDir . '/app/Http/Controllers/AdminController.php',
     'App\\Http\\Controllers\\AuthController' => $baseDir . '/app/Http/Controllers/AuthController.php',
     'App\\Http\\Controllers\\Controller' => $baseDir . '/app/Http/Controllers/Controller.php',
@@ -15,7 +16,9 @@ return array(
     'App\\Http\\Controllers\\ExpenseController' => $baseDir . '/app/Http/Controllers/ExpenseController.php',
     'App\\Http\\Controllers\\MenuController' => $baseDir . '/app/Http/Controllers/MenuController.php',
     'App\\Http\\Controllers\\SaleController' => $baseDir . '/app/Http/Controllers/SaleController.php',
+    'App\\Http\\Controllers\\SetupController' => $baseDir . '/app/Http/Controllers/SetupController.php',
     'App\\Http\\Controllers\\UnpaidController' => $baseDir . '/app/Http/Controllers/UnpaidController.php',
+    'App\\Http\\Middleware\\RequireMode' => $baseDir . '/app/Http/Middleware/RequireMode.php',
     'App\\Http\\Middleware\\RequireRole' => $baseDir . '/app/Http/Middleware/RequireRole.php',
     'App\\Http\\Middleware\\SecurityHeaders' => $baseDir . '/app/Http/Middleware/SecurityHeaders.php',
     'App\\Models\\AuditLog' => $baseDir . '/app/Models/AuditLog.php',
@@ -29,8 +32,10 @@ return array(
     'App\\Models\\Reminder' => $baseDir . '/app/Models/Reminder.php',
     'App\\Models\\Sale' => $baseDir . '/app/Models/Sale.php',
     'App\\Models\\SaleItem' => $baseDir . '/app/Models/SaleItem.php',
+    'App\\Models\\Setting' => $baseDir . '/app/Models/Setting.php',
     'App\\Models\\User' => $baseDir . '/app/Models/User.php',
     'App\\Providers\\AppServiceProvider' => $baseDir . '/app/Providers/AppServiceProvider.php',
+    'App\\Support\\AppMode' => $baseDir . '/app/Support/AppMode.php',
     'App\\Support\\Audit' => $baseDir . '/app/Support/Audit.php',
     'App\\Support\\Money' => $baseDir . '/app/Support/Money.php',
     'Attribute' => $vendorDir . '/symfony/polyfill-php80/Resources/stubs/Attribute.php',
