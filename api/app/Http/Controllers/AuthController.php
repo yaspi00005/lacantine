@@ -75,7 +75,7 @@ class AuthController extends Controller
     {
         $u = $request->user();
         return [
-            'user' => $u->only(['id', 'name', 'email', 'role', 'totp_enabled']),
+            'user' => $u->only(['id', 'name', 'email', 'role', 'totp_enabled']) + ['partner' => $u->partner_id ? \App\Models\Partner::find($u->partner_id)?->only('id', 'name') : null],
             'mfa_setup_required' => in_array($u->role, ['SUPER_ADMIN', 'GERANT', 'COMPTABLE'], true) && ! $u->totp_enabled,
             // Compteurs du menu (pastilles), seulement pour les rôles qui voient ces écrans.
             'app' => \App\Support\AppMode::public(),

@@ -17,10 +17,19 @@ const LINKS: [string, string, string, Role[], string, Badge?][] = [
 // Mode Tickets : seules ces entrées existent (le reste est fermé côté serveur).
 const TICKETS_LINKS: typeof LINKS = [
   ["PILOTAGE", "/", "Tableau de bord", ["GERANT", "AUDITEUR"], LINKS[0][4]],
+  ["PILOTAGE", "/releves", "Relevés de fin de mois", ["GERANT", "AUDITEUR"], "M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"],
+  ["TICKETS", "/agents", "Agents", ["GERANT", "AUDITEUR"], "M9 11a4 4 0 100-8 4 4 0 000 8zM2 21a7 7 0 0114 0M17 11a3 3 0 100-6M22 21a6 6 0 00-5-5.9"],
+  ["TICKETS", "/dotations", "Dotations mensuelles", ["GERANT", "AUDITEUR"], "M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"],
+  ["TICKETS", "/partenaires", "Restaurants partenaires", ["GERANT", "AUDITEUR"], "M4 11l8-7 8 7v9H4zM10 20v-6h4v6"],
   ...LINKS.filter(([sec]) => sec === "ADMINISTRATION"),
 ];
+// Restaurant partenaire : uniquement la validation et ses repas.
+const PARTNER_LINKS: typeof LINKS = [
+  ["RESTAURANT", "/", "Valider un repas", ["PARTENAIRE"], "M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2M18 14h2v2M14 18h2v2h4"],
+  ["RESTAURANT", "/repas", "Mes repas", ["PARTENAIRE"], "M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"],
+];
 
-const ROLE_LABEL: Record<Role, string> = { SUPER_ADMIN: "Propriétaire", GERANT: "Gérant", COMPTABLE: "Comptable", CAISSIER: "Caissier", ACHATS: "Achats", AUDITEUR: "Auditeur" };
+const ROLE_LABEL: Record<Role, string> = { PARTENAIRE: "Restaurant partenaire", SUPER_ADMIN: "Propriétaire", GERANT: "Gérant", COMPTABLE: "Comptable", CAISSIER: "Caissier", ACHATS: "Achats", AUDITEUR: "Auditeur" };
 export const initials = (name: string) => name.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join("").toUpperCase();
 
 export default function Layout() {
@@ -30,7 +39,7 @@ export default function Layout() {
     await api("/logout", { method: "POST" }).catch(() => {});
     setMe(null);
   };
-  const links = (tickets ? TICKETS_LINKS : LINKS).filter(([, , , roles]) => can(...roles));
+  const links = (me?.user.role === "PARTENAIRE" ? PARTNER_LINKS : tickets ? TICKETS_LINKS : LINKS).filter(([, , , roles]) => can(...roles));
   return (
     <div className="shell">
       <nav className="side" aria-label="Navigation principale">

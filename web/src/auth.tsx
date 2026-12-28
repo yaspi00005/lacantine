@@ -1,9 +1,9 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { api } from "./api";
 
-export type Role = "SUPER_ADMIN" | "GERANT" | "COMPTABLE" | "CAISSIER" | "ACHATS" | "AUDITEUR";
+export type Role = "SUPER_ADMIN" | "GERANT" | "COMPTABLE" | "CAISSIER" | "ACHATS" | "AUDITEUR" | "PARTENAIRE";
 export type AppInfo = { configured: boolean; mode: "RESTAURANT" | "TICKETS" | null; name: string };
-export type Me = { user: { id: number; name: string; email: string; role: Role; totp_enabled: boolean }; mfa_setup_required: boolean; badges?: { unpaid: number; expenses: number; events: number } | null };
+export type Me = { user: { id: number; name: string; email: string; role: Role; totp_enabled: boolean; partner?: { id: number; name: string } | null }; mfa_setup_required: boolean; badges?: { unpaid: number; expenses: number; events: number } | null };
 
 const Ctx = createContext<{ me: Me | null; app: AppInfo | null; loading: boolean; setMe: (m: Me | null) => void; can: (...r: Role[]) => boolean }>(null!);
 

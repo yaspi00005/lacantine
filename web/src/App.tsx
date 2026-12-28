@@ -15,6 +15,12 @@ import Admin from "./pages/Admin";
 import Setup from "./pages/Setup";
 import Parametres from "./pages/Parametres";
 import TicketsHome from "./pages/TicketsHome";
+import Agents from "./pages/tickets/Agents";
+import Dotations from "./pages/tickets/Dotations";
+import Partenaires from "./pages/tickets/Partenaires";
+import Releves, { ReleveDetail } from "./pages/tickets/Releves";
+import Valider from "./pages/tickets/Valider";
+import MesRepas from "./pages/tickets/MesRepas";
 
 export default function App() {
   const { me, app, loading } = useAuth();
@@ -32,12 +38,25 @@ export default function App() {
         <Route path="*" element={<MfaSetup />} />
       ) : (
         tickets ? (
+          me.user.role === "PARTENAIRE" ? (
+          <Route element={<Layout />}>
+            <Route path="/" element={<Valider />} />
+            <Route path="/repas" element={<MesRepas />} />
+            <Route path="*" element={<Navigate to="/" />} />
+          </Route>
+          ) : (
           <Route element={<Layout />}>
             <Route path="/" element={<TicketsHome />} />
+            <Route path="/agents" element={<Agents />} />
+            <Route path="/dotations" element={<Dotations />} />
+            <Route path="/partenaires" element={<Partenaires />} />
+            <Route path="/releves" element={<Releves />} />
+            <Route path="/releves/:id" element={<ReleveDetail />} />
             <Route path="/parametres" element={<Parametres />} />
             <Route path="/admin" element={<Admin />} />
             <Route path="*" element={<Navigate to="/" />} />
           </Route>
+          )
         ) : (
         <Route element={<Layout />}>
           <Route path="/" element={me.user.role === "CAISSIER" ? <Navigate to="/vente" /> : me.user.role === "ACHATS" ? <Navigate to="/depenses" /> : <Dashboard />} />

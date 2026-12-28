@@ -103,3 +103,16 @@ th { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: v
 .mode-card b { font: 700 15px var(--titre); } .mode-card[aria-checked="true"] { border-color: var(--vert); background: #F4FAF6; }
 .mode-card:focus-visible { outline: 3px solid #8CC5A5; outline-offset: 2px; }
 .mode-ico { flex: none; width: 42px; height: 42px; border-radius: 12px; background: var(--fond); display: flex; align-items: center; justify-content: center; font-size: 22px; }
+
+/* Mode Tickets */
+.cards-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+.agent-card { display: flex; gap: 14px; align-items: center; padding: 14px; border: 1px dashed #B9C4BC; border-radius: 12px; background: #fff; break-inside: avoid; }
+.agent-card .pin { margin-top: 8px; font-size: 15px; } .agent-card .pin b { font: 800 20px var(--titre); letter-spacing: .2em; }
+@media print { .side, .no-print { display: none !important; } .main { padding: 0; } .card { box-shadow: none; border: 1px solid #ddd; } body { background: #fff; } }
+.validate { max-width: 460px; width: 100%; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; }
+.scanner { position: relative; width: 100%; max-width: 380px; aspect-ratio: 1; border-radius: 16px; overflow: hidden; background: var(--nuit); }
+.scanner video { width: 100%; height: 100%; object-fit: cover; } .scanner .frame { position: absolute; inset: 18%; border: 3px solid var(--safran); border-radius: 18px; box-shadow: 0 0 0 999px rgba(12,31,23,.35); }
+.pin-dots { display: flex; justify-content: center; gap: 14px; margin: 12px 0 16px; } .pin-dots i { width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--vert); } .pin-dots i.on { background: var(--vert); }
+.pinpad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; max-width: 300px; margin: 0 auto; }
+.pinpad button { min-height: 60px; border: 0; border-radius: 14px; background: var(--fond); font: 700 24px var(--titre); color: var(--texte); cursor: pointer; } .pinpad button:active { background: var(--vert-clair); }
+.done-ico { width: 72px; height: 72px; border-radius: 50%; background: var(--vert-clair); color: var(--vert); font: 800 36px var(--titre); display: flex; align-items: center; justify-content: center; }
