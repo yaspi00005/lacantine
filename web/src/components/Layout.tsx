@@ -26,6 +26,7 @@ const TICKETS_LINKS: typeof LINKS = [
 // Restaurant partenaire : uniquement la validation et ses repas.
 const PARTNER_LINKS: typeof LINKS = [
   ["RESTAURANT", "/", "Valider un repas", ["PARTENAIRE"], "M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2M18 14h2v2M14 18h2v2h4"],
+  ["RESTAURANT", "/commandes", "Commandes", ["PARTENAIRE"], "M4 11h16M6 11a6 6 0 0112 0M3 15h18l-2 4H5z"],
   ["RESTAURANT", "/repas", "Mes repas", ["PARTENAIRE"], "M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"],
 ];
 

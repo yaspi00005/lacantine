@@ -109,6 +109,7 @@ export default function Login() {
               <button type="button" className="link-btn" onClick={() => { setStep("password"); setError(""); setDigits(["", "", "", "", "", ""]); }}>← Retour</button>
             </>
           )}
+          {tickets && step === "password" && <a href="/agent" className="link-btn" style={{ textAlign: "center", textDecoration: "none" }}>Je suis agent : mon espace tickets →</a>}
         </form>
       </div>
     </div>

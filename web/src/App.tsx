@@ -21,6 +21,8 @@ import Partenaires from "./pages/tickets/Partenaires";
 import Releves, { ReleveDetail } from "./pages/tickets/Releves";
 import Valider from "./pages/tickets/Valider";
 import MesRepas from "./pages/tickets/MesRepas";
+import Commandes from "./pages/tickets/Commandes";
+import AgentApp from "./pages/tickets/AgentApp";
 
 export default function App() {
   const { me, app, loading } = useAuth();
@@ -28,6 +30,7 @@ export default function App() {
   return (
     <Routes>
       {!tickets && <Route path="/menu" element={<MenuPublic />} />}
+      {tickets && <Route path="/agent" element={<AgentApp />} />}
       {loading ? (
         <Route path="*" element={<p style={{ padding: 24 }}>Chargement…</p>} />
       ) : !app?.configured ? (
@@ -42,6 +45,7 @@ export default function App() {
           <Route element={<Layout />}>
             <Route path="/" element={<Valider />} />
             <Route path="/repas" element={<MesRepas />} />
+            <Route path="/commandes" element={<Commandes />} />
             <Route path="*" element={<Navigate to="/" />} />
           </Route>
           ) : (

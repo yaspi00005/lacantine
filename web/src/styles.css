@@ -116,3 +116,17 @@ th { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: v
 .pinpad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; max-width: 300px; margin: 0 auto; }
 .pinpad button { min-height: 60px; border: 0; border-radius: 14px; background: var(--fond); font: 700 24px var(--titre); color: var(--texte); cursor: pointer; } .pinpad button:active { background: var(--vert-clair); }
 .done-ico { width: 72px; height: 72px; border-radius: 50%; background: var(--vert-clair); color: var(--vert); font: 800 36px var(--titre); display: flex; align-items: center; justify-content: center; }
+
+/* Espace agent (mobile) */
+.agent-app { min-height: 100vh; max-width: 520px; margin: 0 auto; background: var(--fond); display: flex; flex-direction: column; }
+.agent-top { display: flex; justify-content: space-between; align-items: center; padding: 18px 20px 12px; }
+.agent-main { flex: 1; padding: 0 16px 96px; display: flex; flex-direction: column; gap: 14px; }
+.agent-nav { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 520px; display: grid; grid-template-columns: repeat(4, 1fr); background: var(--nuit); padding: 8px 6px calc(8px + env(safe-area-inset-bottom)); }
+.agent-nav button { background: none; border: 0; color: var(--sauge); font: 600 11px var(--corps, Inter); display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 0; border-radius: 12px; cursor: pointer; }
+.agent-nav button.on { color: #fff; background: rgba(255,255,255,.08); }
+.qr-card { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; padding: 24px; }
+.qr-card img { margin-bottom: 8px; }
+.agent-login { padding: 24px 16px; display: flex; flex-direction: column; gap: 18px; }
+.agent-hero { background: var(--nuit); color: #fff; border-radius: 16px; padding: 26px 22px; } .agent-hero p { color: var(--sauge); margin: 8px 0 0; } .agent-hero h1 { color: #fff; margin-top: 4px; }
+.pin-in { letter-spacing: .6em; font: 700 22px var(--titre); text-align: center; }
+.seg-choice { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .seg-choice label { flex-direction: row; align-items: center; gap: 8px; padding: 12px; border: 1px solid var(--bordure); border-radius: 12px; background: #fff; } .seg-choice input { width: auto; min-height: 0; accent-color: var(--vert); }

@@ -21,7 +21,7 @@ export async function api<T = any>(path: string, opts: { method?: string; body?:
   const data = await res.json().catch(() => ({}));
   if (res.status === 419) csrfReady = null; // jeton expiré : on le redemandera
   if (!res.ok) {
-    if (res.status === 401 && !path.startsWith("/login")) window.dispatchEvent(new Event("session-expired"));
+    if (res.status === 401 && !path.startsWith("/login") && !path.startsWith("/agent")) window.dispatchEvent(new Event("session-expired"));
     throw new ApiError(res.status, data.message ?? data.error ?? "Erreur", data.errors);
   }
   return data as T;
