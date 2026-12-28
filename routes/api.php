@@ -8,6 +8,7 @@ use App\Http\Controllers\ExpenseController;
 use App\Http\Controllers\MenuController;
 use App\Http\Controllers\SaleController;
 use App\Http\Controllers\SetupController;
+use App\Http\Controllers\Tickets;
 use App\Http\Controllers\UnpaidController;
 use Illuminate\Support\Facades\Route;
 
@@ -71,6 +72,40 @@ Route::middleware(['auth:sanctum', 'role'])->group(function () {
         Route::get('/clients', [AdminController::class, 'clients']);
         Route::post('/clients', [AdminController::class, 'storeClient'])->middleware('role:GERANT,COMPTABLE,CAISSIER');
         Route::post('/products', [AdminController::class, 'storeProduct'])->middleware('role:GERANT');
+    });
+
+    // --- Mode Tickets uniquement ---
+    Route::middleware('mode:TICKETS')->prefix('tickets')->group(function () {
+        Route::middleware('role:GERANT,AUDITEUR')->group(function () {
+            Route::get('/dashboard', [Tickets\StatementController::class, 'dashboard']);
+            Route::get('/agents', [Tickets\AgentController::class, 'index']);
+            Route::get('/agents/{agent}', [Tickets\AgentController::class, 'history']);
+            Route::get('/allocations', [Tickets\AllocationController::class, 'index']);
+            Route::get('/allocations/preview', [Tickets\AllocationController::class, 'preview']);
+            Route::get('/partners', [Tickets\PartnerController::class, 'index']);
+            Route::get('/statements', [Tickets\StatementController::class, 'index']);
+            Route::get('/statements/{partner}', [Tickets\StatementController::class, 'show']);
+        });
+        Route::middleware('role:GERANT')->group(function () {
+            Route::post('/agents', [Tickets\AgentController::class, 'store']);
+            Route::put('/agents/{agent}', [Tickets\AgentController::class, 'update']);
+            Route::post('/agents/import', [Tickets\AgentController::class, 'import']);
+            Route::post('/agents/pins', [Tickets\AgentController::class, 'pins']);
+            Route::post('/agents/cards', [Tickets\AgentController::class, 'cards']);
+            Route::post('/agents/{agent}/qr', [Tickets\AgentController::class, 'renewQr']);
+            Route::post('/agents/{agent}/correction', [Tickets\AgentController::class, 'correct']);
+            Route::post('/allocations', [Tickets\AllocationController::class, 'store']);
+            Route::post('/partners', [Tickets\PartnerController::class, 'store']);
+            Route::put('/partners/{partner}', [Tickets\PartnerController::class, 'update']);
+            Route::post('/statements/{partner}/pay', [Tickets\StatementController::class, 'pay']);
+        });
+        // Restaurant partenaire : validation des repas (PIN limité en essais).
+        Route::middleware('role:PARTENAIRE')->group(function () {
+            Route::post('/scan', [Tickets\MealController::class, 'scan'])->middleware('throttle:60,1');
+            Route::post('/meals', [Tickets\MealController::class, 'store'])->middleware('throttle:30,1');
+            Route::get('/meals', [Tickets\MealController::class, 'index']);
+            Route::post('/meals/{meal}/cancel', [Tickets\MealController::class, 'cancel']);
+        });
     });
 
     // Administration
