@@ -39,7 +39,7 @@ Le dépôt apparaît ensuite dans cPanel → **Git Version Control** (sinon : **
 
 ### 3. Sous-domaine, SSL, base de données
 
-1. **Sous-domaines** : créer `app.votredomaine.fr` avec comme racine `resto/public`.
+1. **Sous-domaines** : créer `lacantine.gescoflex.com` (domaine `gescoflex.com`) avec comme racine `resto/public`. Si le sous-domaine existe déjà, modifiez sa racine.
 2. **SSL/TLS** (ou Let's Encrypt chez LWS) : activer le certificat pour ce sous-domaine.
 3. **Bases de données MySQL** : créer la base et un utilisateur dédié avec tous les droits sur cette base.
 4. **Sélecteur PHP** : PHP 8.2 ou plus.
@@ -50,7 +50,7 @@ Le dépôt apparaît ensuite dans cPanel → **Git Version Control** (sinon : **
 cd ~/resto && cp .env.example .env && chmod 600 .env
 ```
 
-Modifiez `.env` (Gestionnaire de fichiers → Modifier) : `APP_URL`, `SESSION_DOMAIN`, `SANCTUM_STATEFUL_DOMAINS` (votre sous-domaine), `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`, `ADMIN_EMAIL`. Puis :
+Modifiez `.env` (Gestionnaire de fichiers → Modifier) : `APP_URL`, `SESSION_DOMAIN`, `SANCTUM_STATEFUL_DOMAINS` (déjà réglés sur `lacantine.gescoflex.com` dans .env.example), `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`, `ADMIN_EMAIL`. Puis :
 
 ```bash
 php artisan key:generate --force && php artisan migrate --force --seed
