@@ -47,7 +47,7 @@ jobs:
           URL: https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git
         run: |
           git clone --depth 1 -b production "$URL" deploy 2>/dev/null || (mkdir deploy && cd deploy && git init -q -b production && git remote add origin "$URL")
-          rsync -a --delete --exclude .git release/resto/ deploy/
+          rsync -a --delete --exclude .git --exclude .github release/resto/ deploy/
           cd deploy
           sed -i '/^\/vendor$/d' .gitignore   # les dépendances PHP sont livrées avec le code
           git config user.name "github-actions[bot]"
