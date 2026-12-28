@@ -1,0 +1,6 @@
+# Déploiement Git cPanel (LWS) : exécuté par « Déployer le commit HEAD ».
+# Le dépôt est cloné directement dans le dossier de l'application ; on lance seulement les étapes post-mise à jour.
+---
+deployment:
+  tasks:
+    - /bin/bash deploy.sh

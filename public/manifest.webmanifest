@@ -1,0 +1,10 @@
+{
+  "name": "Mon Restaurant – Gestion",
+  "short_name": "Restaurant",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F4F6F3",
+  "theme_color": "#17633F",
+  "lang": "fr",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}
