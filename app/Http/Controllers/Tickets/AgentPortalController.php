@@ -27,13 +27,17 @@ class AgentPortalController extends Controller
 
     public function login(Request $request)
     {
-        $data = $request->validate(['matricule' => 'required|string|max:40', 'pin' => 'required|digits:4']);
-        $agent = Agent::where('matricule', $data['matricule'])->where('active', true)->first();
+        $data = $request->validate(['login' => 'required|string|max:40', 'pin' => 'required|digits:4']);
+        $agent = Agent::where('active', true)->where('matricule', $data['login'])->first();
+        if (! $agent && ($key = Agent::phoneKey($data['login']))) {
+            $found = Agent::where('active', true)->where('phone_key', $key)->limit(2)->get();
+            $agent = $found->count() === 1 ? $found->first() : null; // numéro partagé : refus
+        }
         $err = $agent ? $agent->checkPin($data['pin']) : 'x';
         if ($err) {
-            Audit::log('agent_login_failed', 'Agent', null, ['matricule' => $data['matricule']]);
+            Audit::log('agent_login_failed', 'Agent', null, ['login' => $data['login']]);
             // message générique sauf blocage (n'apprend rien sur l'existence du matricule)
-            throw ValidationException::withMessages(['pin' => $agent?->pin_locked_until?->isFuture() ? 'Trop d\'essais : réessayez dans 15 minutes.' : 'Matricule ou PIN incorrect.']);
+            throw ValidationException::withMessages(['pin' => $agent?->pin_locked_until?->isFuture() ? 'Trop d\'essais : réessayez dans 15 minutes.' : 'Identifiant ou PIN incorrect.']);
         }
         $request->session()->regenerate();
         $request->session()->put('agent_id', $agent->id);

@@ -8,18 +8,26 @@ use Illuminate\Support\Str;
 class Agent extends Model
 {
     protected $fillable = ['matricule', 'first_name', 'last_name', 'phone', 'department', 'active'];
-    protected $hidden = ['pin_hash', 'qr_token'];
+    protected $hidden = ['pin_hash', 'qr_token', 'phone_key'];
     protected $casts = ['active' => 'boolean', 'pin_locked_until' => 'datetime'];
     protected $appends = ['name', 'has_pin'];
 
     protected static function booted(): void
     {
+        static::saving(fn (Agent $a) => $a->phone_key = self::phoneKey($a->phone));
         static::creating(fn (Agent $a) => $a->qr_token ??= Str::random(40));
     }
 
     public function movements() { return $this->hasMany(TicketMovement::class); }
     public function getNameAttribute(): string { return trim("$this->first_name $this->last_name"); }
     public function getHasPinAttribute(): bool { return (bool) $this->pin_hash; }
+    /** 8 derniers chiffres : +221 77 123 45 67, 771234567 et 77 123 45 67 donnent la même clé. */
+    public static function phoneKey(?string $phone): ?string
+    {
+        $d = preg_replace('/\D/', '', (string) $phone);
+        return strlen($d) >= 8 ? substr($d, -8) : null;
+    }
+
     public function balance(): int { return (int) $this->movements()->sum('quantity'); }
     /** Tickets réservés par des commandes non encore servies. */
     public function reserved(): int { return (int) MealOrder::where('agent_id', $this->id)->where('status', 'PENDING')->whereDate('for_date', '>=', today())->sum('quantity'); }
