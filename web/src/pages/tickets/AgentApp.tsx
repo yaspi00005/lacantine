@@ -41,7 +41,7 @@ export default function AgentApp() {
       <div className="agent-hero"><div className="lab">Ticket restaurant</div><h1>Mon espace agent</h1><p>Consultez votre solde, présentez votre carte et commandez votre repas.</p></div>
       <form className="card stack" onSubmit={submit(async (fd) => { setMe(await api<Me>("/agent/login", { body: fd })); })}>
         {error && <p className="error" role="alert">{error}</p>}
-        <label>Matricule<input name="matricule" required maxLength={40} autoCapitalize="characters" autoComplete="username" /></label>
+        <label>Téléphone ou matricule<input name="login" required maxLength={40} autoComplete="username" placeholder="Ex. 77 123 45 67" /></label>
         <PinInput />
         <button className="cta" disabled={busy}>{busy ? "Connexion…" : "Se connecter"}</button>
         <a href="/" className="lab" style={{ textAlign: "center" }}>Accès gestionnaire ou restaurant</a>
